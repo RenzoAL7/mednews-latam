@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mednews-latam"
+version = "0.1.0"
+description = "Busca en PubMed artículos relacionados con una afirmación médica en español."
+readme = "README.md"
+requires-python = ">=3.11,<3.13"
+dependencies = []
+
+[project.optional-dependencies]
+# Modelos: traducción, reconocimiento de términos y embeddings.
+modelos = [
+    "click>=8",
+    "ctranslate2>=4.6",
+    "numpy<2",
+    "sentence-transformers>=5",
+    "sentencepiece>=0.2",
+    "spacy>=3.7.4,<3.8",
+    "torch>=2.7",
+    "transformers>=5,<6",
+    "en_core_sci_sm @ https://s3-us-west-2.amazonaws.com/ai2-s2-scispacy/releases/v0.5.4/en_core_sci_sm-0.5.4.tar.gz",
+]
+dev = ["pytest>=8"]
+
+[project.scripts]
+mednews = "mednews.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+mednews = ["data/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
