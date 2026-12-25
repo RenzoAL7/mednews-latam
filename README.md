@@ -51,7 +51,8 @@ Los modelos se ejecutan en el servidor. El navegador solo envía la noticia y mu
 Todas las visitas salen de la IP del servidor, así que comparten ese límite. Para respetarlo, la aplicación deberá:
 
 - poner las solicitudes en una cola común para todas las visitas;
-- pedir en una sola solicitud los resúmenes de todas las afirmaciones de una noticia;
+- pedir en una sola solicitud los resúmenes de todas las afirmaciones de una noticia, en formato MEDLINE, que pesa
+  menos que XML;
 - guardar por un tiempo las búsquedas repetidas;
 - identificarse en cada solicitud con los parámetros `tool` y `email`;
 - leer la clave de una variable de entorno y nunca guardarla en el repositorio.
@@ -76,4 +77,5 @@ noticias no se suben a este repositorio.
 - Tecnología de la interfaz y del servidor.
 - Dónde se publicará el modelo.
 - Desde cuántos artículos se amplía la búsqueda y qué similitud mínima se exige para mostrarlos.
-- Qué hacer con los medicamentos nuevos que todavía no están en MeSH.
+- Cómo elegir los dos o tres términos centrales entre los que reconoce scispaCy, incluidos los que no están en MeSH,
+  como los medicamentos nuevos.
