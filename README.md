@@ -34,9 +34,15 @@ flowchart LR
 | --- | --- | --- |
 | Extraer | Escribe una o más afirmaciones a partir de la noticia | Modelo ajustado en el repositorio de experimentos |
 | Traducir | Completa las siglas y pasa la afirmación al inglés | DeCS y NLLB-200 (600 M) |
-| Reconocer términos | Se queda con la causa o el tratamiento, la enfermedad y la población | scispaCy y MeSH |
-| Buscar | Une los términos con `AND`; si hay pocos artículos, quita la población y busca otra vez | API de PubMed (E-utilities) |
+| Reconocer términos | Descarta lugares, cifras y expresiones generales, y elige los tres términos más parecidos a la afirmación | scispaCy, MeSH y embeddings |
+| Buscar | Une los tres términos con `AND`; si hay pocos artículos, busca otra vez y acepta los que tengan al menos dos | API de PubMed (E-utilities) |
 | Ordenar | Compara la afirmación con el título y el resumen de cada artículo | Embeddings y similitud coseno |
+
+Por ejemplo, para «La semaglutida se asocia con un mayor riesgo de neuropatía óptica isquémica en personas con
+diabetes tipo 2» se busca `ischemic optic neuropathy AND type 2 diabetes AND semaglutide`.
+
+MeSH solo sirve para descartar. Un término que no está en MeSH se conserva, porque puede ser un nombre de uso común o
+un medicamento nuevo. MeSH se descarga al servidor para no gastar solicitudes.
 
 Los modelos se ejecutan en el servidor. El navegador solo envía la noticia y muestra el resultado.
 
@@ -73,9 +79,8 @@ noticias no se suben a este repositorio.
 ## Por definir
 
 - Modelo de extracción: se elegirá al terminar los experimentos.
-- Modelo de embeddings para el ranking.
+- Modelo de embeddings para elegir los términos y ordenar los artículos.
 - Tecnología de la interfaz y del servidor.
 - Dónde se publicará el modelo.
 - Desde cuántos artículos se amplía la búsqueda y qué similitud mínima se exige para mostrarlos.
-- Cómo elegir los dos o tres términos centrales entre los que reconoce scispaCy, incluidos los que no están en MeSH,
-  como los medicamentos nuevos.
+- Lista de expresiones generales que se descartan, como «people» o «risk».
